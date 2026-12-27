@@ -90,12 +90,16 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
+    --font-weight-bold: 700;
     --tracking-tight: -.025em;
     --radius-md: .375rem;
     --radius-lg: .5rem;
     --radius-xl: .75rem;
+    --radius-2xl: 1rem;
     --blur-sm: 8px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -405,12 +409,36 @@
     inset-inline: 0;
   }
 
+  .inset-x-4 {
+    inset-inline: calc(var(--spacing) * 4);
+  }
+
   .top-2 {
     top: calc(var(--spacing) * 2);
   }
 
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+
   .right-3 {
     right: calc(var(--spacing) * 3);
+  }
+
+  .bottom-0 {
+    bottom: 0;
+  }
+
+  .bottom-6 {
+    bottom: calc(var(--spacing) * 6);
+  }
+
+  .bottom-\[10\%\] {
+    bottom: 10%;
+  }
+
+  .bottom-\[14\%\] {
+    bottom: 14%;
   }
 
   .bottom-\[16\%\] {
@@ -419,6 +447,26 @@
 
   .bottom-\[18\%\] {
     bottom: 18%;
+  }
+
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+
+  .z-20 {
+    z-index: 20;
+  }
+
+  .z-30 {
+    z-index: 30;
+  }
+
+  .z-40 {
+    z-index: 40;
+  }
+
+  .z-50 {
+    z-index: 50;
   }
 
   .col-span-2 {
@@ -507,12 +555,28 @@
     aspect-ratio: 16 / 9;
   }
 
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
 
+  .h-\[min\(100dvh\,56\.25dvw\)\] {
+    height: min(100dvh, 56.25dvw);
+  }
+
   .h-full {
     height: 100%;
+  }
+
+  .max-h-\[92dvh\] {
+    max-height: 92dvh;
+  }
+
+  .max-h-\[calc\(100dvh-210px\)\] {
+    max-height: calc(100dvh - 210px);
   }
 
   .min-h-\[1rem\] {
@@ -523,6 +587,10 @@
     min-height: 34px;
   }
 
+  .min-h-\[36px\] {
+    min-height: 36px;
+  }
+
   .min-h-\[38px\] {
     min-height: 38px;
   }
@@ -531,12 +599,32 @@
     min-height: 42px;
   }
 
+  .min-h-\[46px\] {
+    min-height: 46px;
+  }
+
+  .min-h-\[48px\] {
+    min-height: 48px;
+  }
+
+  .min-h-\[68px\] {
+    min-height: 68px;
+  }
+
   .min-h-\[82px\] {
     min-height: 82px;
   }
 
+  .min-h-\[100dvh\] {
+    min-height: 100dvh;
+  }
+
   .min-h-screen {
     min-height: 100vh;
+  }
+
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
   }
 
   .w-4 {
@@ -547,8 +635,24 @@
     width: 112px;
   }
 
+  .w-\[138px\] {
+    width: 138px;
+  }
+
+  .w-\[168px\] {
+    width: 168px;
+  }
+
+  .w-\[min\(100dvw\,177\.78dvh\)\] {
+    width: min(100dvw, 177.78dvh);
+  }
+
   .w-full {
     width: 100%;
+  }
+
+  .max-w-\[300px\] {
+    max-width: 300px;
   }
 
   .max-w-\[740px\] {
@@ -579,6 +683,10 @@
     flex: 1.25;
   }
 
+  .flex-\[1\.35\] {
+    flex: 1.35;
+  }
+
   .flex-shrink {
     flex-shrink: 1;
   }
@@ -597,6 +705,10 @@
 
   .cursor-pointer {
     cursor: pointer;
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
   }
 
   .touch-none {
@@ -625,6 +737,10 @@
 
   .items-center {
     align-items: center;
+  }
+
+  .items-end {
+    align-items: flex-end;
   }
 
   .items-stretch {
@@ -671,6 +787,12 @@
     gap: calc(var(--spacing) * 4);
   }
 
+  .truncate {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
   .overflow-hidden {
     overflow: hidden;
   }
@@ -681,6 +803,10 @@
 
   .rounded {
     border-radius: .25rem;
+  }
+
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
   }
 
   .rounded-lg {
@@ -709,12 +835,24 @@
     border-color: oklab(53.063% .182999 .071606 / .45);
   }
 
+  .border-\[\#c41f35\]\/50 {
+    border-color: oklab(53.063% .182999 .071606 / .5);
+  }
+
   .border-\[\#e62e45\] {
     border-color: #e62e45;
   }
 
   .border-\[\#ff4d63\]\/75 {
     border-color: oklab(67.6543% .202352 .0664038 / .75);
+  }
+
+  .border-\[\#ff4d63\]\/80 {
+    border-color: oklab(67.6543% .202352 .0664038 / .8);
+  }
+
+  .border-\[\#ff4d63\]\/85 {
+    border-color: oklab(67.6543% .202352 .0664038 / .85);
   }
 
   .border-\[\#ffd97d\] {
@@ -733,12 +871,24 @@
     border-color: oklab(88.4201% -.00105187 .151298 / .55);
   }
 
+  .border-\[\#ffd452\]\/60 {
+    border-color: oklab(88.4201% -.00105187 .151298 / .6);
+  }
+
   .border-\[\#ffe08a\]\/65 {
     border-color: oklab(91.4206% -.000543445 .110882 / .65);
   }
 
   .border-\[\#ffe08a\]\/70 {
     border-color: oklab(91.4206% -.000543445 .110882 / .7);
+  }
+
+  .border-\[\#ffe08a\]\/75 {
+    border-color: oklab(91.4206% -.000543445 .110882 / .75);
+  }
+
+  .border-\[\#ffe08a\]\/80 {
+    border-color: oklab(91.4206% -.000543445 .110882 / .8);
   }
 
   .border-white {
@@ -752,6 +902,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .border-white\/10 {
       border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .border-white\/12 {
+    border-color: #ffffff1f;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/12 {
+      border-color: color-mix(in oklab, var(--color-white) 12%, transparent);
     }
   }
 
@@ -785,6 +945,24 @@
     }
   }
 
+  .border-white\/30 {
+    border-color: #ffffff4d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/30 {
+      border-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+    }
+  }
+
+  .bg-\[\#0b0910\] {
+    background-color: #0b0910;
+  }
+
+  .bg-\[\#0d0a12\]\/92 {
+    background-color: oklab(15.2828% .00913462 -.0148875 / .92);
+  }
+
   .bg-\[\#0e0c12\] {
     background-color: #0e0c12;
   }
@@ -793,8 +971,28 @@
     background-color: oklab(25.0501% .011964 .0241197 / .88);
   }
 
+  .bg-\[\#2b1f14\]\/92 {
+    background-color: oklab(25.0501% .011964 .0241197 / .92);
+  }
+
+  .bg-\[\#2b1f14\]\/95 {
+    background-color: oklab(25.0501% .011964 .0241197 / .95);
+  }
+
   .bg-\[\#3d0a12\]\/90 {
     background-color: oklab(24.2077% .0750216 .0224656 / .9);
+  }
+
+  .bg-\[\#3d0a12\]\/92 {
+    background-color: oklab(24.2077% .0750216 .0224656 / .92);
+  }
+
+  .bg-\[\#3d0a12\]\/94 {
+    background-color: oklab(24.2077% .0750216 .0224656 / .94);
+  }
+
+  .bg-\[\#3d0a12\]\/95 {
+    background-color: oklab(24.2077% .0750216 .0224656 / .95);
   }
 
   .bg-\[\#120f17\]\/94 {
@@ -805,16 +1003,44 @@
     background-color: oklab(23.0433% .00922523 .0182418 / .9);
   }
 
+  .bg-\[\#241b13\]\/92 {
+    background-color: oklab(23.0433% .00922523 .0182418 / .92);
+  }
+
+  .bg-\[\#241b13\]\/95 {
+    background-color: oklab(23.0433% .00922523 .0182418 / .95);
+  }
+
   .bg-\[\#520d17\]\/30 {
     background-color: oklab(29.0199% .0942027 .0316359 / .3);
+  }
+
+  .bg-\[\#520d17\]\/35 {
+    background-color: oklab(29.0199% .0942027 .0316359 / .35);
+  }
+
+  .bg-\[\#16121e\] {
+    background-color: #16121e;
   }
 
   .bg-\[\#141218\] {
     background-color: #141218;
   }
 
+  .bg-\[\#141218\]\/65 {
+    background-color: oklab(18.7375% .00628308 -.0106998 / .65);
+  }
+
+  .bg-\[\#141218\]\/70 {
+    background-color: oklab(18.7375% .00628308 -.0106998 / .7);
+  }
+
   .bg-\[\#a81126\]\/35 {
     background-color: oklab(46.8205% .166194 .0689027 / .35);
+  }
+
+  .bg-\[\#a81126\]\/38 {
+    background-color: oklab(46.8205% .166194 .0689027 / .38);
   }
 
   .bg-\[\#ffd97d\]\/14 {
@@ -825,8 +1051,16 @@
     background-color: oklab(89.8668% .00511447 .118872 / .15);
   }
 
+  .bg-\[\#ffd97d\]\/16 {
+    background-color: oklab(89.8668% .00511447 .118872 / .16);
+  }
+
   .bg-\[\#ffd452\]\/14 {
     background-color: oklab(88.4201% -.00105187 .151298 / .14);
+  }
+
+  .bg-\[\#ffd452\]\/20 {
+    background-color: oklab(88.4201% -.00105187 .151298 / .2);
   }
 
   .bg-black {
@@ -850,6 +1084,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-black\/65 {
       background-color: color-mix(in oklab, var(--color-black) 65%, transparent);
+    }
+  }
+
+  .bg-black\/70 {
+    background-color: #000000b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/70 {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
     }
   }
 
@@ -907,8 +1151,26 @@
     }
   }
 
+  .bg-white\/\[0\.09\] {
+    background-color: #ffffff17;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/\[0\.09\] {
+      background-color: color-mix(in oklab, var(--color-white) 9%, transparent);
+    }
+  }
+
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+
   .p-4 {
     padding: calc(var(--spacing) * 4);
+  }
+
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
   }
 
   .px-3 {
@@ -939,6 +1201,10 @@
     padding-block: calc(var(--spacing) * 2);
   }
 
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
@@ -963,6 +1229,14 @@
     padding-top: var(--spacing);
   }
 
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+
+  .pb-0\.5 {
+    padding-bottom: calc(var(--spacing) * .5);
+  }
+
   .pb-1 {
     padding-bottom: var(--spacing);
   }
@@ -978,6 +1252,11 @@
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
 
   .text-base {
@@ -1005,6 +1284,11 @@
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
 
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -1028,6 +1312,10 @@
     color: #8d8896;
   }
 
+  .text-\[\#9b95a6\] {
+    color: #9b95a6;
+  }
+
   .text-\[\#9e98a8\] {
     color: #9e98a8;
   }
@@ -1046,6 +1334,10 @@
 
   .text-\[\#f7f4ef\] {
     color: #f7f4ef;
+  }
+
+  .text-\[\#ff99bb\] {
+    color: #f9b;
   }
 
   .text-\[\#ffb8c2\] {
@@ -1097,6 +1389,10 @@
     opacity: .85;
   }
 
+  .opacity-90 {
+    opacity: .9;
+  }
+
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1109,6 +1405,11 @@
 
   .shadow-lg {
     --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a), 0 4px 6px -4px var(--tw-shadow-color, #0000001a);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, #0000001a), 0 8px 10px -6px var(--tw-shadow-color, #0000001a);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -1189,8 +1490,16 @@
   }
 
   @media (hover: hover) {
+    .hover\:bg-\[\#3f2c1a\]:hover {
+      background-color: #3f2c1a;
+    }
+
     .hover\:bg-\[\#3f2c1a\]\/95:hover {
       background-color: oklab(31.0691% .0178702 .0364344 / .95);
+    }
+
+    .hover\:bg-\[\#5c101b\]:hover {
+      background-color: #5c101b;
     }
 
     .hover\:bg-\[\#5c101b\]\/95:hover {
@@ -1199,6 +1508,10 @@
 
     .hover\:bg-\[\#8c1122\]\/45:hover {
       background-color: oklab(41.2683% .143832 .0567459 / .45);
+    }
+
+    .hover\:bg-\[\#38291b\]:hover {
+      background-color: #38291b;
     }
 
     .hover\:bg-\[\#38291b\]\/95:hover {
@@ -1217,6 +1530,10 @@
       background-color: oklab(88.4201% -.00105187 .151298 / .24);
     }
 
+    .hover\:bg-\[\#ffd452\]\/28:hover {
+      background-color: oklab(88.4201% -.00105187 .151298 / .28);
+    }
+
     .hover\:bg-black\/85:hover {
       background-color: #000000d9;
     }
@@ -1224,6 +1541,16 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-black\/85:hover {
         background-color: color-mix(in oklab, var(--color-black) 85%, transparent);
+      }
+    }
+
+    .hover\:bg-black\/90:hover {
+      background-color: #000000e6;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-black\/90:hover {
+        background-color: color-mix(in oklab, var(--color-black) 90%, transparent);
       }
     }
 
@@ -1256,6 +1583,16 @@
         background-color: color-mix(in oklab, var(--color-white) 14.0%, transparent);
       }
     }
+
+    .hover\:bg-white\/\[0\.16\]:hover {
+      background-color: #ffffff29;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/\[0\.16\]:hover {
+        background-color: color-mix(in oklab, var(--color-white) 16%, transparent);
+      }
+    }
   }
 
   .focus\:border-\[\#4d8aff\]:focus {
@@ -1279,6 +1616,14 @@
 
   .focus-visible\:outline-\[\#4c8bff\]:focus-visible {
     outline-color: #4c8bff;
+  }
+
+  .active\:bg-\[\#523920\]:active {
+    background-color: #523920;
+  }
+
+  .active\:bg-\[\#781523\]:active {
+    background-color: #781523;
   }
 
   .active\:bg-\[\#f3f1ee\]:active {
@@ -1308,8 +1653,40 @@
       grid-column: span 1 / span 1;
     }
 
+    .sm\:flex {
+      display: flex;
+    }
+
+    .sm\:hidden {
+      display: none;
+    }
+
+    .sm\:inline {
+      display: inline;
+    }
+
+    .sm\:min-h-\[42px\] {
+      min-height: 42px;
+    }
+
+    .sm\:min-h-\[52px\] {
+      min-height: 52px;
+    }
+
+    .sm\:min-h-\[90px\] {
+      min-height: 90px;
+    }
+
     .sm\:w-\[136px\] {
       width: 136px;
+    }
+
+    .sm\:w-\[172px\] {
+      width: 172px;
+    }
+
+    .sm\:w-\[210px\] {
+      width: 210px;
     }
 
     .sm\:grid-cols-2 {
@@ -1324,16 +1701,36 @@
       flex-direction: row;
     }
 
+    .sm\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+
     .sm\:gap-3 {
       gap: calc(var(--spacing) * 3);
+    }
+
+    .sm\:gap-4 {
+      gap: calc(var(--spacing) * 4);
     }
 
     .sm\:p-6 {
       padding: calc(var(--spacing) * 6);
     }
 
+    .sm\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
+    }
+
+    .sm\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
+    }
+
+    .sm\:py-5 {
+      padding-block: calc(var(--spacing) * 5);
     }
 
     .sm\:py-6 {
@@ -1348,6 +1745,11 @@
     .sm\:text-3xl {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+
+    .sm\:text-4xl {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
 
     .sm\:text-base {
@@ -12889,6 +13291,54 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Maximize2 = createLucideIcon("maximize-2", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "m21 3-7 7",
+		key: "1l2asr"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M9 21H3v-6",
+		key: "wtvkvv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Minimize2 = createLucideIcon("minimize-2", [
+	["path", {
+		d: "m14 10 7-7",
+		key: "oa77jy"
+	}],
+	["path", {
+		d: "M20 10h-6V4",
+		key: "mjg0md"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M4 14h6v6",
+		key: "rmj7iw"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Volume2 = createLucideIcon("volume-2", [
 	["path", {
 		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
@@ -14083,6 +14533,7 @@ var GameRenderer = class {
 			if (view.state !== "clear" && view.state !== "win") {
 				if (view.isFinale) this.drawWoman(ctx, view.state === "entra" ? view.player.x + 28 : E - 138, view);
 				if (!(view.safe % 12 > 6)) this.drawHero(ctx, view.player);
+				if (view.state === "play" && view.wineShield) this.drawWineShield(ctx, view.player, view.tick);
 				if (view.state === "entra" && view.isFinale) {
 					ctx.fillStyle = "#f2bd93";
 					ctx.fillRect(view.player.x + 19, view.player.y + 34, 12, 5);
@@ -15348,6 +15799,64 @@ var GameRenderer = class {
 		}
 		ctx.restore();
 	}
+	drawWineShield(ctx, p, tick) {
+		const side = p.f >= 0 ? -1 : 1;
+		const gx = p.x + 14 + side * 24;
+		const gy = p.y + 8 + Math.sin(tick * .08) * 5;
+		const tilt = side * .14 + Math.sin(tick * .05) * .07;
+		ctx.save();
+		ctx.translate(gx, gy);
+		ctx.rotate(tilt);
+		const aura = ctx.createRadialGradient(0, -2, 2, 0, -2, 20);
+		aura.addColorStop(0, "rgba(255, 95, 130, 0.36)");
+		aura.addColorStop(.55, "rgba(255, 220, 140, 0.16)");
+		aura.addColorStop(1, "rgba(255, 80, 110, 0)");
+		ctx.fillStyle = aura;
+		ctx.beginPath();
+		ctx.arc(0, -2, 20, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.strokeStyle = "rgba(235, 244, 255, 0.9)";
+		ctx.lineWidth = 1.6;
+		ctx.beginPath();
+		ctx.moveTo(0, 4);
+		ctx.lineTo(0, 13);
+		ctx.stroke();
+		ctx.fillStyle = "rgba(230, 242, 255, 0.85)";
+		ctx.beginPath();
+		ctx.ellipse(0, 13.5, 5.5, 1.8, 0, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.fillStyle = "rgba(235, 245, 255, 0.32)";
+		ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+		ctx.lineWidth = 1.25;
+		ctx.beginPath();
+		ctx.moveTo(-6.2, -10.5);
+		ctx.lineTo(6.2, -10.5);
+		ctx.bezierCurveTo(7.4, -2, 5.8, 4.5, 0, 4.8);
+		ctx.bezierCurveTo(-5.8, 4.5, -7.4, -2, -6.2, -10.5);
+		ctx.closePath();
+		ctx.fill();
+		ctx.stroke();
+		const wineGrad = ctx.createLinearGradient(0, -4, 0, 4.4);
+		wineGrad.addColorStop(0, "#ff2e63");
+		wineGrad.addColorStop(.55, "#b80c36");
+		wineGrad.addColorStop(1, "#61041b");
+		ctx.fillStyle = wineGrad;
+		ctx.beginPath();
+		ctx.moveTo(-5.7, -3.2);
+		ctx.quadraticCurveTo(0, -2 + Math.sin(tick * .1) * .6, 5.7, -3.2);
+		ctx.bezierCurveTo(5.6, 1.8, 4.4, 4.1, 0, 4.3);
+		ctx.bezierCurveTo(-4.4, 4.1, -5.6, 1.8, -5.7, -3.2);
+		ctx.closePath();
+		ctx.fill();
+		ctx.strokeStyle = "rgba(255, 255, 255, 0.86)";
+		ctx.lineWidth = 1.2;
+		ctx.lineCap = "round";
+		ctx.beginPath();
+		ctx.moveTo(-3.8, -8);
+		ctx.quadraticCurveTo(-4.5, -2.2, -2.4, 2);
+		ctx.stroke();
+		ctx.restore();
+	}
 	drawParticles(ctx, particles) {
 		for (const pt of particles) {
 			const alpha = Math.max(0, pt.life / pt.maxLife);
@@ -15410,6 +15919,17 @@ var GameRenderer = class {
 			ctx.beginPath();
 			ctx.roundRect(barX, barY, Math.max(8, barW * fillRatio), 9, 4.5);
 			ctx.fill();
+		}
+		if (view.state === "play") {
+			ctx.textAlign = "left";
+			ctx.font = "700 11px \"Plus Jakarta Sans\", system-ui, sans-serif";
+			if (view.wineShield) {
+				ctx.fillStyle = "#ff99bb";
+				ctx.fillText("Wine Shield", 158, 52);
+			} else if (view.hasDoubleJump) {
+				ctx.fillStyle = "#ffe08a";
+				ctx.fillText("2x Jump", 158, 52);
+			}
 		}
 		ctx.restore();
 		const E = LEVELS[view.lv].end;
@@ -16067,6 +16587,8 @@ var LasagnaGameEngine = class {
 		this.ammo = MAX_AMMO;
 		this.fireCooldown = 0;
 		this.levelDeaths = 0;
+		this.wineShield = false;
+		this.airJumpsLeft = 0;
 		this.particles = [];
 		this.floatingTexts = [];
 		this.rideX = 0;
@@ -16362,6 +16884,8 @@ var LasagnaGameEngine = class {
 		this.ammo = MAX_AMMO;
 		this.fireCooldown = 0;
 		this.playerShots = [];
+		this.wineShield = (this.lv + 1) % 2 === 0;
+		this.airJumpsLeft = (this.lv + 1) % 2 === 1 ? 1 : 0;
 		if (resetDeaths) this.levelDeaths = 0;
 		this.collectibles = d.l.map((a) => ({
 			x: a[0],
@@ -16453,8 +16977,30 @@ var LasagnaGameEngine = class {
 		this.coyoteTimer = 0;
 		this.stompCombo = 0;
 		this.wasGrounded = false;
+		this.airJumpsLeft = (this.lv + 1) % 2 === 1 ? 1 : 0;
 	}
-	hurt() {
+	isOddLevel() {
+		return (this.lv + 1) % 2 === 1;
+	}
+	trySaveWithWineShield() {
+		if (!this.wineShield) return false;
+		this.wineShield = false;
+		this.safe = 95;
+		this.hitstop = 5;
+		this.shake = 8;
+		this.player.vy = -8.5;
+		this.player.g = false;
+		this.audio.note(1174.66, .22, "sine", .11);
+		this.audio.note(1567.98, .3, "triangle", .08);
+		this.audio.note(880, .18, "sine", .07);
+		this.spawnBurst(this.player.x + 14, this.player.y + 10, "#c9184a", 14, 1.15);
+		this.spawnBurst(this.player.x + 14, this.player.y + 10, "#eef4ff", 10, 1.25);
+		this.spawnText(this.player.x + 14, this.player.y - 16, "SAVED!", "#ff99bb", 18);
+		this.emitSnapshot();
+		return true;
+	}
+	hurt(fromEnemy = false) {
+		if (fromEnemy && this.trySaveWithWineShield()) return;
 		this.audio.note(115, .38, "sawtooth", .11);
 		this.audio.note(72, .28, "triangle", .09);
 		this.shake = 12;
@@ -16625,6 +17171,7 @@ var LasagnaGameEngine = class {
 		if (p.vx) p.f = Math.sign(p.vx);
 		if (p.g) {
 			this.coyoteTimer = 6;
+			if (this.isOddLevel()) this.airJumpsLeft = 1;
 			if (!this.wasGrounded) {
 				this.spawnBurst(p.x + 14, p.y + 59, "rgba(255,245,220,0.65)", 5, .55);
 				this.stompCombo = 0;
@@ -16632,16 +17179,27 @@ var LasagnaGameEngine = class {
 		} else if (this.coyoteTimer > 0) this.coyoteTimer--;
 		this.wasGrounded = p.g;
 		if (this.jumpBuffer > 0) this.jumpBuffer--;
-		if (this.jumpBuffer > 0 && (p.g || this.coyoteTimer > 0)) {
-			p.vy = -11.8;
-			p.g = false;
-			this.rideX = 0;
-			this.rideY = 0;
-			this.jumpBuffer = 0;
-			this.coyoteTimer = 0;
-			this.audio.note(340, .09, "square", .042);
-			this.audio.note(680, .06, "sine", .03);
-			this.spawnBurst(p.x + 14, p.y + 58, "rgba(255,250,235,0.6)", 6, .6);
+		if (this.jumpBuffer > 0) {
+			if (p.g || this.coyoteTimer > 0) {
+				p.vy = -11.8;
+				p.g = false;
+				this.rideX = 0;
+				this.rideY = 0;
+				this.jumpBuffer = 0;
+				this.coyoteTimer = 0;
+				this.audio.note(340, .09, "square", .042);
+				this.audio.note(680, .06, "sine", .03);
+				this.spawnBurst(p.x + 14, p.y + 58, "rgba(255,250,235,0.6)", 6, .6);
+			} else if (this.isOddLevel() && this.airJumpsLeft > 0) {
+				this.airJumpsLeft--;
+				p.vy = -11.4;
+				this.rideX = 0;
+				this.rideY = 0;
+				this.jumpBuffer = 0;
+				this.audio.note(440, .08, "triangle", .065);
+				this.audio.note(784, .1, "sine", .055);
+				this.spawnBurst(p.x + 14, p.y + 58, "#ffe08a", 9, .85);
+			}
 		}
 		p.vy = Math.min(p.vy + .56, 12.6);
 		const solids = getSolids(this.lv, this.tick);
@@ -16668,6 +17226,7 @@ var LasagnaGameEngine = class {
 			this.audio.note(540, .24, "triangle", .14);
 			this.spawnBurst(m + 17, 366, "#ffd254", 10, 1.15);
 			this.shake = Math.max(this.shake, 3);
+			if (this.isOddLevel()) this.airJumpsLeft = 1;
 		}
 		if (p.y > 465) {
 			this.hurt();
@@ -16787,6 +17346,7 @@ var LasagnaGameEngine = class {
 				const stompAllowance = top + (e.f === 1 ? 34 : 30);
 				if (p.vy > 0 && (oldY + 60 <= stompAllowance || p.y + 60 - p.vy <= stompAllowance)) {
 					this.stompCombo++;
+					if (this.isOddLevel()) this.airJumpsLeft = 1;
 					p.vy = this.keys.j ? -12.2 : -10.5;
 					this.safe = Math.max(this.safe, 20);
 					this.hitstop = isBoss ? 4 : 3;
@@ -16809,7 +17369,7 @@ var LasagnaGameEngine = class {
 						this.audio.note(520, .14, "triangle", .09);
 					}
 				} else if (!this.safe) {
-					this.hurt();
+					this.hurt(true);
 					return;
 				}
 			}
@@ -16830,7 +17390,8 @@ var LasagnaGameEngine = class {
 				continue;
 			}
 			if (!this.safe && p.x + 28 > s.x - s.r && p.x < s.x + s.r && p.y + 60 > s.y - s.r && p.y < s.y + s.r) {
-				this.hurt();
+				s.t = 0;
+				this.hurt(true);
 				return;
 			}
 		}
@@ -16930,6 +17491,8 @@ var LasagnaGameEngine = class {
 			ammo: this.ammo,
 			maxAmmo: MAX_AMMO,
 			levelDeaths: this.levelDeaths,
+			wineShield: this.wineShield,
+			hasDoubleJump: this.isOddLevel(),
 			particles: this.particles,
 			floatingTexts: this.floatingTexts,
 			isFreed: this.isFreed(),
@@ -16951,6 +17514,8 @@ var LasagnaGameEngine = class {
 			ammo: this.ammo,
 			maxAmmo: MAX_AMMO,
 			levelDeaths: this.levelDeaths,
+			wineShield: this.wineShield,
+			hasDoubleJump: this.isOddLevel(),
 			muted: this.audio.isMuted(),
 			introWorld: this.introWorld,
 			endingWorld: this.endingWorld
@@ -17007,6 +17572,7 @@ var KEY_MAP = {
 function App() {
 	const canvasRef = import_react.useRef(null);
 	const engineRef = import_react.useRef(null);
+	const lastTapRef = import_react.useRef(0);
 	const [snapshot, setSnapshot] = import_react.useState({
 		state: "start",
 		lv: 0,
@@ -17016,9 +17582,12 @@ function App() {
 		ammo: 5,
 		maxAmmo: 5,
 		levelDeaths: 0,
+		wineShield: false,
+		hasDoubleJump: true,
 		muted: false
 	});
 	const [menuOpen, setMenuOpen] = import_react.useState(false);
+	const [fitScreen, setFitScreen] = import_react.useState(false);
 	const [dataCode, setDataCode] = import_react.useState("");
 	const [statusMsg, setStatusMsg] = import_react.useState("");
 	const dataBoxRef = import_react.useRef(null);
@@ -17030,7 +17599,14 @@ function App() {
 		});
 		engineRef.current = engine;
 		engine.startLoop();
-		const onResize = () => engine.resizeCanvas();
+		const syncSize = () => {
+			engine.resizeCanvas();
+		};
+		const onOrientationChange = () => {
+			syncSize();
+			window.setTimeout(syncSize, 120);
+			window.setTimeout(syncSize, 320);
+		};
 		const onKeyDown = (e) => {
 			if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
 			if (e.code === "Enter") {
@@ -17053,12 +17629,16 @@ function App() {
 			if (mapped) engine.setKey(mapped, false);
 		};
 		const onBlur = () => engine.clearKeys();
-		window.addEventListener("resize", onResize);
+		window.addEventListener("resize", syncSize);
+		window.addEventListener("orientationchange", onOrientationChange);
+		window.visualViewport?.addEventListener("resize", syncSize);
 		window.addEventListener("keydown", onKeyDown);
 		window.addEventListener("keyup", onKeyUp);
 		window.addEventListener("blur", onBlur);
 		return () => {
-			window.removeEventListener("resize", onResize);
+			window.removeEventListener("resize", syncSize);
+			window.removeEventListener("orientationchange", onOrientationChange);
+			window.visualViewport?.removeEventListener("resize", syncSize);
 			window.removeEventListener("keydown", onKeyDown);
 			window.removeEventListener("keyup", onKeyUp);
 			window.removeEventListener("blur", onBlur);
@@ -17066,6 +17646,12 @@ function App() {
 			engineRef.current = null;
 		};
 	}, []);
+	import_react.useEffect(() => {
+		const id = window.setTimeout(() => {
+			engineRef.current?.resizeCanvas();
+		}, 60);
+		return () => window.clearTimeout(id);
+	}, [fitScreen]);
 	const toggleMenu = (open) => {
 		setMenuOpen(open);
 		setStatusMsg("");
@@ -17102,275 +17688,356 @@ function App() {
 		engineRef.current?.startWorld(world);
 		toggleMenu(false);
 	};
+	const handleCanvasPointerDown = () => {
+		const now = performance.now();
+		if (now - lastTapRef.current < 320) {
+			setFitScreen((prev) => !prev);
+			lastTapRef.current = 0;
+			return;
+		}
+		lastTapRef.current = now;
+		if (snapshot.state !== "start") engineRef.current?.go();
+	};
 	const bindTouchKey = (key) => ({
 		onPointerDown: (e) => {
 			e.preventDefault();
-			e.currentTarget.setPointerCapture(e.pointerId);
-			engineRef.current?.go();
+			try {
+				e.currentTarget.setPointerCapture(e.pointerId);
+			} catch {}
+			if (snapshot.state === "clear" || snapshot.state === "over") engineRef.current?.go();
 			engineRef.current?.setKey(key, true);
 		},
 		onPointerUp: (e) => {
-			if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+			try {
+				if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+			} catch {}
 			engineRef.current?.setKey(key, false);
 		},
 		onPointerCancel: () => engineRef.current?.setKey(key, false)
 	});
 	const isConvent = snapshot.lv > 9;
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "min-h-screen bg-[#141218] text-[#f3f1ee] flex flex-col items-center px-3 sm:px-6 py-4 sm:py-6 select-none",
-		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "w-full max-w-[920px] flex flex-col gap-3",
+	const perkLabel = snapshot.wineShield ? "Wine Shield active" : snapshot.hasDoubleJump ? "Double Jump active" : "Shield used";
+	const renderControls = (overlayMode) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: overlayMode ? "absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 px-3 pb-3 pt-2 pointer-events-none" : "flex items-stretch justify-between gap-3 pt-1",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: `pointer-events-auto grid grid-cols-2 gap-2 ${overlayMode ? "w-[168px] sm:w-[210px]" : "flex-[1.35]"}`,
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				"aria-label": "Left",
+				...bindTouchKey("l"),
+				className: `flex items-center justify-center rounded-xl border font-bold text-3xl sm:text-4xl transition-colors touch-none cursor-pointer ${overlayMode ? "min-h-[68px] border-white/25 bg-[#141218]/65 backdrop-blur-sm active:bg-[#f3f1ee] active:text-[#141218]" : "min-h-[82px] sm:min-h-[90px] border-white/20 bg-white/[0.06] hover:bg-white/[0.12] active:bg-[#f3f1ee] active:text-[#141218]"}`,
+				children: "◀"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				"aria-label": "Right",
+				...bindTouchKey("r"),
+				className: `flex items-center justify-center rounded-xl border font-bold text-3xl sm:text-4xl transition-colors touch-none cursor-pointer ${overlayMode ? "min-h-[68px] border-white/25 bg-[#141218]/65 backdrop-blur-sm active:bg-[#f3f1ee] active:text-[#141218]" : "min-h-[82px] sm:min-h-[90px] border-white/20 bg-white/[0.06] hover:bg-white/[0.12] active:bg-[#f3f1ee] active:text-[#141218]"}`,
+				children: "▶"
+			})]
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: `pointer-events-auto flex flex-col gap-1.5 ${overlayMode ? "w-[138px] sm:w-[172px]" : "flex-1 max-w-[300px]"}`,
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+				type: "button",
+				...bindTouchKey("j"),
+				className: `w-full rounded-xl border font-semibold text-lg sm:text-xl transition-colors touch-none cursor-pointer ${overlayMode ? "min-h-[48px] border-white/30 bg-[#141218]/70 backdrop-blur-sm active:bg-[#f3f1ee] active:text-[#141218]" : "min-h-[48px] sm:min-h-[52px] border-white/25 bg-white/[0.09] hover:bg-white/[0.16] active:bg-[#f3f1ee] active:text-[#141218]"}`,
+				children: "Jump"
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+				type: "button",
+				onPointerDown: (e) => {
+					e.preventDefault();
+					engineRef.current?.shoot();
+				},
+				className: `w-full rounded-xl border font-semibold text-sm sm:text-base transition-colors touch-none cursor-pointer flex items-center justify-center gap-1.5 ${overlayMode ? "min-h-[38px] backdrop-blur-sm" : "min-h-[38px] sm:min-h-[42px]"} ${snapshot.ammo > 0 ? "border-[#ffd452]/60 bg-[#ffd452]/20 hover:bg-[#ffd452]/28 active:bg-[#ffd452] active:text-[#141218] text-[#fff0bf]" : "border-white/12 bg-white/[0.04] text-[#9b95a6]"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Shoot" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+					className: "text-xs font-medium opacity-90 tabular-nums",
+					children: [
+						snapshot.ammo,
+						"/",
+						snapshot.maxAmmo
+					]
+				})]
+			})]
+		})]
+	});
+	const renderStartWorldButtons = (stackedMobile) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: stackedMobile ? "grid grid-cols-1 gap-2.5 sm:hidden pt-1" : "hidden sm:flex absolute inset-x-0 bottom-[10%] z-20 items-center justify-center gap-3 px-4",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+			type: "button",
+			onClick: () => handleStartWorld("kitchen"),
+			className: "min-w-[200px] min-h-[48px] px-5 py-3 rounded-lg border border-[#ffe08a]/75 bg-[#2b1f14]/92 hover:bg-[#3f2c1a] active:bg-[#523920] text-[#fff4d1] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer touch-manipulation whitespace-nowrap",
+			children: "Kitchen World · 1–10"
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+			type: "button",
+			onClick: () => handleStartWorld("forbidden"),
+			className: "min-w-[200px] min-h-[48px] px-5 py-3 rounded-lg border border-[#ff4d63]/80 bg-[#3d0a12]/94 hover:bg-[#5c101b] active:bg-[#781523] text-[#ffe8ec] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer touch-manipulation whitespace-nowrap",
+			children: "Forbidden World · 11–20"
+		})]
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: fitScreen ? "fixed inset-0 z-40 bg-[#0b0910] text-[#f3f1ee] flex flex-col items-center justify-center overflow-hidden select-none" : "min-h-[100dvh] bg-[#141218] text-[#f3f1ee] flex flex-col items-center px-3 sm:px-6 py-3 sm:py-5 select-none",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: fitScreen ? "relative w-full h-full flex items-center justify-center" : "w-full max-w-[920px] flex flex-col gap-2.5 sm:gap-3",
 			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-					className: "flex items-center justify-between gap-4 pb-1",
+				!fitScreen && /* @__PURE__ */ import_jsx_runtime.jsxs("header", {
+					className: "flex items-center justify-between gap-2 sm:gap-4 pb-0.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#f7f4ef] whitespace-nowrap shrink-0",
+						className: "font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#f7f4ef] truncate",
 						children: "Best of Both Worlds"
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2 shrink-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: (e) => {
-								toggleMenu(!menuOpen);
-								e.currentTarget.blur();
-							},
-							className: "px-4 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c8bff]",
-							children: "Menu"
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: (e) => {
-								engineRef.current?.toggleMute();
-								e.currentTarget.blur();
-							},
-							className: "inline-flex items-center gap-2 px-4 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c8bff]",
-							children: [snapshot.muted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: snapshot.muted ? "Music on" : "Music off" })]
-						})]
+						className: "flex items-center gap-1.5 sm:gap-2 shrink-0",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setFitScreen(true),
+								"aria-label": "Fit screen",
+								title: "Fit screen (or double-tap)",
+								className: "inline-flex items-center justify-center px-2.5 sm:px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-white/20 transition-colors cursor-pointer touch-manipulation",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-4 h-4" })
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: (e) => {
+									toggleMenu(!menuOpen);
+									e.currentTarget.blur();
+								},
+								className: "px-3.5 sm:px-4 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation",
+								children: "Menu"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: (e) => {
+									engineRef.current?.toggleMute();
+									e.currentTarget.blur();
+								},
+								className: "inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-white/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation",
+								children: [snapshot.muted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "hidden sm:inline",
+									children: snapshot.muted ? "Music on" : "Music off"
+								})]
+							})
+						]
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-white/15 bg-[#0e0c12] shadow-2xl shadow-black/60",
+					className: fitScreen ? "relative w-[min(100dvw,177.78dvh)] h-[min(100dvh,56.25dvw)] aspect-[16/9] overflow-hidden bg-[#0e0c12]" : "relative w-full aspect-[16/9] max-h-[calc(100dvh-210px)] rounded-xl overflow-hidden border border-white/15 bg-[#0e0c12] shadow-2xl shadow-black/60 mx-auto",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
 							ref: canvasRef,
-							onPointerDown: () => {
-								if (snapshot.state !== "start") engineRef.current?.go();
-							},
+							onPointerDown: handleCanvasPointerDown,
 							"aria-label": "Game area",
-							className: "block w-full h-full touch-none cursor-pointer"
+							className: "block w-full h-full touch-manipulation cursor-pointer"
 						}),
-						snapshot.state === "start" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "absolute inset-x-0 bottom-[18%] flex flex-col sm:flex-row items-center justify-center gap-3 px-4 pointer-events-none",
+						fitScreen && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "absolute top-2 right-2 z-30 flex items-center gap-1.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
-								onClick: () => handleStartWorld("kitchen"),
-								className: "pointer-events-auto min-w-[200px] px-5 py-3 rounded-lg border border-[#ffe08a]/70 bg-[#2b1f14]/88 hover:bg-[#3f2c1a]/95 text-[#fff4d1] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer whitespace-nowrap",
-								children: "Kitchen World · 1–10"
+								onClick: () => toggleMenu(true),
+								className: "px-3 py-1.5 min-h-[34px] rounded-md border border-white/25 bg-black/65 hover:bg-black/85 text-white text-xs font-semibold cursor-pointer touch-manipulation",
+								children: "Menu"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
-								onClick: () => handleStartWorld("forbidden"),
-								className: "pointer-events-auto min-w-[200px] px-5 py-3 rounded-lg border border-[#ff4d63]/75 bg-[#3d0a12]/90 hover:bg-[#5c101b]/95 text-[#ffe8ec] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer whitespace-nowrap",
-								children: "Forbidden World · 11–20"
+								onClick: () => setFitScreen(false),
+								"aria-label": "Exit fit screen",
+								className: "inline-flex items-center justify-center px-2.5 py-1.5 min-h-[34px] rounded-md border border-white/25 bg-black/65 hover:bg-black/85 text-white text-xs font-semibold cursor-pointer touch-manipulation",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Minimize2, { className: "w-3.5 h-3.5" })
 							})]
 						}),
+						snapshot.state === "start" && !menuOpen && renderStartWorldButtons(false),
 						snapshot.state === "intro" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => engineRef.current?.skipIntro(),
-							className: "absolute top-2 right-3 px-3.5 py-1.5 min-h-[34px] rounded-md border border-white/25 bg-black/65 hover:bg-black/85 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+							className: `absolute top-2 z-20 px-3.5 py-1.5 min-h-[36px] rounded-md border border-white/25 bg-black/70 hover:bg-black/90 text-white text-xs font-semibold transition-colors cursor-pointer touch-manipulation whitespace-nowrap ${fitScreen ? "left-3" : "right-3"}`,
 							children: "Skip intro"
 						}),
 						snapshot.state === "ending" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => engineRef.current?.skipEnding(),
-							className: "absolute top-2 right-3 px-3.5 py-1.5 min-h-[34px] rounded-md border border-white/25 bg-black/65 hover:bg-black/85 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+							className: `absolute top-2 z-20 px-3.5 py-1.5 min-h-[36px] rounded-md border border-white/25 bg-black/70 hover:bg-black/90 text-white text-xs font-semibold transition-colors cursor-pointer touch-manipulation whitespace-nowrap ${fitScreen ? "left-3" : "right-3"}`,
 							children: "Continue"
 						}),
 						snapshot.state === "win" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "absolute inset-x-0 bottom-[16%] flex flex-col sm:flex-row items-center justify-center gap-3 px-4 pointer-events-none",
+							className: "hidden sm:flex absolute inset-x-0 bottom-[14%] z-20 items-center justify-center gap-3 px-4",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => engineRef.current?.continueAfterEnding(),
-								className: "pointer-events-auto min-w-[210px] px-5 py-3 rounded-lg border border-[#ff4d63]/75 bg-[#3d0a12]/90 hover:bg-[#5c101b]/95 text-[#ffe8ec] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer whitespace-nowrap",
+								className: "min-w-[210px] min-h-[46px] px-5 py-2.5 rounded-lg border border-[#ff4d63]/75 bg-[#3d0a12]/92 hover:bg-[#5c101b] text-[#ffe8ec] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer touch-manipulation whitespace-nowrap",
 								children: snapshot.endingWorld === "kitchen" ? "Enter Forbidden World · 11–20" : "Play Again · Kitchen World"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => engineRef.current?.replayCurrentWorld(),
-								className: "pointer-events-auto min-w-[190px] px-5 py-3 rounded-lg border border-[#ffe08a]/65 bg-[#241b13]/90 hover:bg-[#38291b]/95 text-[#fff4d1] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer whitespace-nowrap",
+								className: "min-w-[190px] min-h-[46px] px-5 py-2.5 rounded-lg border border-[#ffe08a]/65 bg-[#241b13]/92 hover:bg-[#38291b] text-[#fff4d1] font-semibold text-sm sm:text-base shadow-lg transition-colors cursor-pointer touch-manipulation whitespace-nowrap",
 								children: snapshot.endingWorld === "kitchen" ? "Replay Kitchen World" : "Replay Forbidden World"
 							})]
-						}),
-						menuOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "absolute inset-0 bg-[#120f17]/94 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6 overflow-y-auto",
-							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col gap-4 max-w-[740px] w-full mx-auto",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between gap-4 border-b border-white/10 pb-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-											className: "font-display text-xl sm:text-2xl font-semibold text-[#f7f4ef]",
-											children: "Menu"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center gap-2 shrink-0",
-											children: [!window.__STANDALONE_HTML__ && /* @__PURE__ */ import_jsx_runtime.jsx("a", {
-												href: "/best-of-both-worlds.html",
-												download: "best-of-both-worlds.html",
-												onClick: () => setStatusMsg("Downloading best-of-both-worlds.html..."),
-												className: "px-3.5 py-1.5 min-h-[38px] inline-flex items-center text-sm font-medium rounded-lg border border-[#ffd97d]/45 bg-[#ffd97d]/14 text-[#ffe8ad] hover:bg-[#ffd97d]/24 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-												children: "Download HTML"
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => toggleMenu(false),
-												className: "px-4 py-1.5 min-h-[38px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-												children: "Close"
-											})]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "grid grid-cols-2 sm:grid-cols-5 gap-2",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: handleSave,
-												className: "px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer",
-												children: "Save"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: handleLoad,
-												className: "px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer",
-												children: "Load game"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: handleExport,
-												className: "px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer",
-												children: "Export data"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: handleImport,
-												className: "px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer",
-												children: "Import data"
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: handleNewGame,
-												className: "col-span-2 sm:col-span-1 px-3 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-[#ffd97d]/40 bg-[#ffd97d]/15 text-[#ffe8ad] hover:bg-[#ffd97d]/25 transition-colors cursor-pointer",
-												children: "New game"
-											})
-										]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-col gap-2 pt-1",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs font-medium text-[#b9b4c2]",
-											children: "Choose which world to start (sequential levels)"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-												type: "button",
-												onClick: () => handleStartWorld("kitchen"),
-												className: `px-4 py-3.5 text-left rounded-lg border transition-colors cursor-pointer ${!isConvent ? "border-[#ffd97d] bg-[#ffd97d]/15 text-[#fff3cc]" : "border-white/15 bg-white/[0.04] text-[#f3f1ee] hover:bg-white/[0.1]"}`,
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "font-semibold text-base",
-													children: "Kitchen World"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-xs text-[#d6cfa8] mt-0.5 tabular-nums",
-													children: "Levels 1–10 · Chef cutscene"
-												})]
-											}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-												type: "button",
-												onClick: () => handleStartWorld("forbidden"),
-												className: `px-4 py-3.5 text-left rounded-lg border transition-colors cursor-pointer ${isConvent ? "border-[#e62e45] bg-[#a81126]/35 text-white" : "border-[#c41f35]/45 bg-[#520d17]/30 text-[#ffe0e4] hover:bg-[#8c1122]/45"}`,
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "font-semibold text-base",
-													children: "Forbidden World"
-												}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-													className: "text-xs text-[#ffb8c2] mt-0.5 tabular-nums",
-													children: "Levels 11–20 · 12 items · Cardinal cutscene"
-												})]
-											})]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex flex-col gap-1.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
-											ref: dataBoxRef,
-											rows: 2,
-											value: dataCode,
-											onChange: (e) => setDataCode(e.target.value),
-											"aria-label": "Data code",
-											placeholder: "Your export code appears here; paste a code here to import it",
-											className: "w-full rounded-lg border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#f3f1ee] placeholder:text-[#8d8896] focus:outline-none focus:border-[#4d8aff]"
-										}), statusMsg && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											role: "status",
-											className: "text-xs text-[#ffe08a] min-h-[1rem]",
-											children: statusMsg
-										})]
-									})
-								]
-							})
 						})
 					]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex items-stretch gap-2.5 sm:gap-3 pt-1",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-col gap-1.5 w-[112px] sm:w-[136px] shrink-0",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								"aria-label": "Right",
-								...bindTouchKey("r"),
-								className: "flex-1 min-h-[38px] text-xl font-semibold rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-[#f3f1ee] active:text-[#141218] transition-colors touch-none cursor-pointer",
-								children: "▶"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								type: "button",
-								"aria-label": "Left",
-								...bindTouchKey("l"),
-								className: "flex-1 min-h-[38px] text-xl font-semibold rounded-lg border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] active:bg-[#f3f1ee] active:text-[#141218] transition-colors touch-none cursor-pointer",
-								children: "◀"
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onPointerDown: (e) => {
-								e.preventDefault();
-								engineRef.current?.shoot();
-							},
-							className: `flex-1 min-h-[82px] text-base sm:text-lg font-semibold rounded-xl border transition-colors touch-none cursor-pointer flex flex-col items-center justify-center gap-0.5 ${snapshot.ammo > 0 ? "border-[#ffd452]/55 bg-[#ffd452]/14 hover:bg-[#ffd452]/24 active:bg-[#ffd452] active:text-[#141218] text-[#fff0bf]" : "border-white/10 bg-white/[0.02] text-[#8d8896]"}`,
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Shoot" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "text-xs font-medium opacity-85 tabular-nums",
-								children: [
-									snapshot.ammo,
-									"/",
-									snapshot.maxAmmo,
-									" · E / Z"
-								]
-							})]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							...bindTouchKey("j"),
-							className: "flex-[1.25] min-h-[82px] text-lg sm:text-xl font-semibold rounded-xl border border-white/20 bg-white/[0.07] hover:bg-white/[0.14] active:bg-[#f3f1ee] active:text-[#141218] transition-colors touch-none cursor-pointer",
-							children: "Jump"
-						})
-					]
+				fitScreen && snapshot.state === "play" && !menuOpen && renderControls(true),
+				!fitScreen && snapshot.state === "start" && !menuOpen && renderStartWorldButtons(true),
+				fitScreen && snapshot.state === "start" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "sm:hidden fixed inset-x-4 bottom-6 z-40 flex flex-col gap-2.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => handleStartWorld("kitchen"),
+						className: "w-full min-h-[48px] px-5 py-3 rounded-lg border border-[#ffe08a]/80 bg-[#2b1f14]/95 text-[#fff4d1] font-semibold text-base shadow-xl cursor-pointer touch-manipulation",
+						children: "Kitchen World · 1–10"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => handleStartWorld("forbidden"),
+						className: "w-full min-h-[48px] px-5 py-3 rounded-lg border border-[#ff4d63]/85 bg-[#3d0a12]/95 text-[#ffe8ec] font-semibold text-base shadow-xl cursor-pointer touch-manipulation",
+						children: "Forbidden World · 11–20"
+					})]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				!fitScreen && snapshot.state === "win" && !menuOpen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 gap-2.5 sm:hidden pt-1",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => engineRef.current?.continueAfterEnding(),
+						className: "w-full min-h-[48px] px-5 py-3 rounded-lg border border-[#ff4d63]/80 bg-[#3d0a12]/95 text-[#ffe8ec] font-semibold text-sm shadow-lg cursor-pointer touch-manipulation",
+						children: snapshot.endingWorld === "kitchen" ? "Enter Forbidden World · 11–20" : "Play Again · Kitchen World"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => engineRef.current?.replayCurrentWorld(),
+						className: "w-full min-h-[48px] px-5 py-3 rounded-lg border border-[#ffe08a]/70 bg-[#241b13]/95 text-[#fff4d1] font-semibold text-sm shadow-lg cursor-pointer touch-manipulation",
+						children: snapshot.endingWorld === "kitchen" ? "Replay Kitchen World" : "Replay Forbidden World"
+					})]
+				}),
+				!fitScreen && renderControls(false),
+				!fitScreen && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#9e98a8] pt-0.5",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Arrows or A/D to move · Space to jump · E / Z to shoot (5 ammo)" }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Double-tap screen to fit · E / Z to shoot · Space to jump" }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 						className: "tabular-nums",
 						children: [
 							isConvent ? "Forbidden World" : "Kitchen World",
-							" · Level ",
+							" · Lv ",
 							snapshot.lv + 1,
-							"/20 · Deaths ",
+							"/20 ·",
+							" ",
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: snapshot.wineShield ? "text-[#ff99bb]" : "text-[#ffe08a]",
+								children: perkLabel
+							}),
+							" ",
+							"· Deaths ",
 							snapshot.levelDeaths
 						]
 					})]
 				})
 			]
-		})
+		}), menuOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "fixed inset-0 z-50 bg-[#0d0a12]/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-label": "Game menu",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "w-full max-w-[740px] max-h-[92dvh] overflow-y-auto rounded-2xl border border-white/15 bg-[#16121e] shadow-2xl p-4 sm:p-6 flex flex-col gap-4",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between gap-3 border-b border-white/10 pb-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-xl sm:text-2xl font-semibold text-[#f7f4ef]",
+							children: "Menu"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2 shrink-0",
+							children: [!window.__STANDALONE_HTML__ && /* @__PURE__ */ import_jsx_runtime.jsx("a", {
+								href: "/best-of-both-worlds.html",
+								download: "best-of-both-worlds.html",
+								onClick: () => setStatusMsg("Downloading best-of-both-worlds.html..."),
+								className: "px-3.5 py-2 min-h-[42px] inline-flex items-center text-xs sm:text-sm font-medium rounded-lg border border-[#ffd97d]/45 bg-[#ffd97d]/14 text-[#ffe8ad] hover:bg-[#ffd97d]/24 transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation",
+								children: "Download HTML"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => toggleMenu(false),
+								className: "px-4 py-2 min-h-[42px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.06] hover:bg-white/[0.14] transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation",
+								children: "Close"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-2 sm:grid-cols-5 gap-2",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleSave,
+								className: "px-3 py-2.5 min-h-[46px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer touch-manipulation",
+								children: "Save"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleLoad,
+								className: "px-3 py-2.5 min-h-[46px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer touch-manipulation",
+								children: "Load game"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleExport,
+								className: "px-3 py-2.5 min-h-[46px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer touch-manipulation",
+								children: "Export data"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleImport,
+								className: "px-3 py-2.5 min-h-[46px] text-sm font-medium rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] transition-colors cursor-pointer touch-manipulation",
+								children: "Import data"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleNewGame,
+								className: "col-span-2 sm:col-span-1 px-3 py-2.5 min-h-[46px] text-sm font-medium rounded-lg border border-[#ffd97d]/40 bg-[#ffd97d]/15 text-[#ffe8ad] hover:bg-[#ffd97d]/25 transition-colors cursor-pointer touch-manipulation",
+								children: "New game"
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col gap-2 pt-1",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs font-medium text-[#b9b4c2]",
+							children: "Choose which world to start (sequential levels)"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleStartWorld("kitchen"),
+								className: `px-4 py-4 min-h-[68px] text-left rounded-xl border transition-colors cursor-pointer touch-manipulation ${!isConvent ? "border-[#ffd97d] bg-[#ffd97d]/16 text-[#fff3cc]" : "border-white/15 bg-white/[0.04] text-[#f3f1ee] hover:bg-white/[0.1]"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-semibold text-base",
+									children: "Kitchen World"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-[#d6cfa8] mt-0.5 tabular-nums",
+									children: "Levels 1–10 · Chef cutscene"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => handleStartWorld("forbidden"),
+								className: `px-4 py-4 min-h-[68px] text-left rounded-xl border transition-colors cursor-pointer touch-manipulation ${isConvent ? "border-[#e62e45] bg-[#a81126]/38 text-white" : "border-[#c41f35]/50 bg-[#520d17]/35 text-[#ffe0e4] hover:bg-[#8c1122]/45"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-semibold text-base",
+									children: "Forbidden World"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-[#ffb8c2] mt-0.5 tabular-nums",
+									children: "Levels 11–20 · 12 items · Cardinal cutscene"
+								})]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+							ref: dataBoxRef,
+							rows: 2,
+							value: dataCode,
+							onChange: (e) => setDataCode(e.target.value),
+							"aria-label": "Data code",
+							placeholder: "Your export code appears here; paste a code here to import it",
+							className: "w-full rounded-lg border border-white/15 bg-black/35 px-3 py-2 text-xs text-[#f3f1ee] placeholder:text-[#8d8896] focus:outline-none focus:border-[#4d8aff]"
+						}), statusMsg && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							role: "status",
+							className: "text-xs text-[#ffe08a] min-h-[1rem]",
+							children: statusMsg
+						})]
+					})
+				]
+			})
+		})]
 	});
 }
 // src/main.tsx
