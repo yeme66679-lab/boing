@@ -2061,7 +2061,25 @@
 }
 </style>
 <script>window.__STANDALONE_HTML__ = true;</script>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script><style>
+    /* Touch controls: larger Jump, Shoot centred underneath */
+    .bw-controls { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "dpad jump" "shoot shoot"; gap: 10px; }
+    .bw-dpad { grid-area: dpad; }
+    .bw-jump { grid-area: jump; align-self: stretch; }
+    .bw-jump > button { flex: 1; font-size: 1.875rem; }
+    .bw-shoot { grid-area: shoot; justify-self: center; width: 62%; max-width: 340px; }
+    .bw-controls.bw-overlay { grid-template-columns: auto auto; justify-content: space-between; }
+    .bw-overlay .bw-shoot { width: 180px; }
+    @media (orientation: landscape) {
+      .bw-controls.bw-overlay { grid-template-columns: auto 1fr auto; grid-template-areas: "dpad shoot jump"; }
+      .bw-overlay .bw-shoot { align-self: end; width: 150px; max-width: 100%; }
+    }
+    /* Phones: game screen edge to edge */
+    @media (max-width: 639px) {
+      .bw-stage { width: calc(100% + 24px); margin-left: -12px; margin-right: -12px; border-radius: 0; border-left-width: 0; border-right-width: 0; }
+    }
+  </style>
+</head>
   <body>
     <div id="root"></div>
   <script type="module">// \0rolldown/runtime.js
@@ -19457,9 +19475,9 @@ function App() {
 	const worldLabel = isBroken ? "Broken World" : isConvent ? "Forbidden World" : "Kitchen World";
 	const perkLabel = snapshot.wineShield ? "Wine Shield active" : snapshot.hasDoubleJump ? "Double Jump active" : "Shield used";
 	const renderControls = (overlayMode) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: overlayMode ? "absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 px-3 pb-3 pt-2 pointer-events-none" : "flex items-stretch justify-between gap-3 pt-1",
+		className: overlayMode ? "bw-controls bw-overlay absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-3 px-3 pb-3 pt-2 pointer-events-none" : "bw-controls flex items-stretch justify-between gap-3 pt-1",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `pointer-events-auto grid grid-cols-2 gap-2.5 ${overlayMode ? "w-[196px] sm:w-[224px]" : "flex-[1.35]"}`,
+			className: `bw-dpad pointer-events-auto grid grid-cols-2 gap-2.5 ${overlayMode ? "w-[196px] sm:w-[224px]" : "flex-[1.35]"}`,
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
 				"aria-label": "Left",
@@ -19474,19 +19492,20 @@ function App() {
 				children: "▶"
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `pointer-events-auto flex flex-col gap-2 ${overlayMode ? "w-[156px] sm:w-[186px]" : "flex-1 max-w-[320px]"}`,
-			children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+			className: `bw-jump pointer-events-auto flex flex-col ${overlayMode ? "w-[156px] sm:w-[186px]" : ""}`,
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
 				...bindTouchKey("j"),
 				className: `w-full rounded-2xl border font-bold transition-colors touch-none cursor-pointer ${overlayMode ? "min-h-[62px] sm:min-h-[54px] text-xl border-white/30 bg-[#141218]/74 backdrop-blur-sm active:bg-[#f3f1ee] active:text-[#141218]" : "min-h-[64px] sm:min-h-[52px] text-2xl sm:text-xl border-white/28 bg-white/[0.11] hover:bg-white/[0.18] active:bg-[#f3f1ee] active:text-[#141218]"}`,
 				children: "Jump"
-			}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			})
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 				type: "button",
 				onPointerDown: (e) => {
 					e.preventDefault();
 					engineRef.current?.shoot();
 				},
-				className: `w-full rounded-2xl border font-bold transition-colors touch-none cursor-pointer flex items-center justify-center gap-2 ${overlayMode ? "min-h-[50px] sm:min-h-[44px] text-base backdrop-blur-sm" : "min-h-[52px] sm:min-h-[42px] text-lg sm:text-base"} ${snapshot.ammo > 0 ? "border-[#ffd452]/65 bg-[#ffd452]/22 hover:bg-[#ffd452]/30 active:bg-[#ffd452] active:text-[#141218] text-[#fff0bf]" : "border-white/15 bg-white/[0.05] text-[#9b95a6]"}`,
+				className: `bw-shoot pointer-events-auto rounded-2xl border font-bold transition-colors touch-none cursor-pointer flex items-center justify-center gap-2 ${overlayMode ? "min-h-[50px] sm:min-h-[44px] text-base backdrop-blur-sm" : "min-h-[52px] sm:min-h-[42px] text-lg sm:text-base"} ${snapshot.ammo > 0 ? "border-[#ffd452]/65 bg-[#ffd452]/22 hover:bg-[#ffd452]/30 active:bg-[#ffd452] active:text-[#141218] text-[#fff0bf]" : "border-white/15 bg-white/[0.05] text-[#9b95a6]"}`,
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Shoot" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 					className: "text-sm font-semibold opacity-95 tabular-nums",
 					children: [
@@ -19495,7 +19514,6 @@ function App() {
 						snapshot.maxAmmo
 					]
 				})]
-			})]
 		})]
 	});
 	const renderStartWorldButtons = (stackedMobile) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -19567,7 +19585,7 @@ function App() {
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: fitScreen ? "relative w-[min(100dvw,177.78dvh)] h-[min(100dvh,56.25dvw)] aspect-[16/9] overflow-hidden bg-[#0e0c12]" : "relative w-full aspect-[16/9] max-h-[calc(100dvh-210px)] rounded-xl overflow-hidden border border-white/15 bg-[#0e0c12] shadow-2xl shadow-black/60 mx-auto",
+					className: fitScreen ? "relative w-[min(100dvw,177.78dvh)] h-[min(100dvh,56.25dvw)] aspect-[16/9] overflow-hidden bg-[#0e0c12]" : "bw-stage relative w-full aspect-[16/9] max-h-[calc(100dvh-210px)] rounded-xl overflow-hidden border border-white/15 bg-[#0e0c12] shadow-2xl shadow-black/60 mx-auto",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
 							ref: canvasRef,
