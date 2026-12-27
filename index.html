@@ -18407,6 +18407,12 @@ var LasagnaGameEngine = class {
 			this.check = this.cpIndex >= 1;
 			this.spawn();
 			this.state = "play";
+			if (d.clue === true && BROKEN_CLUES[this.lv]) {
+				this.player.x = LEVELS[this.lv].end - 171;
+				this.activeClue = BROKEN_CLUES[this.lv];
+				this.clueTime = 0;
+				this.state = "clue";
+			}
 			this.emitSnapshot();
 			return true;
 		} catch {
