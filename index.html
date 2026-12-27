@@ -2063,6 +2063,7 @@
 <script>window.__STANDALONE_HTML__ = true;</script>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script><style>
     /* Touch controls: larger Jump, Shoot centred underneath */
+    .bw-controls, .bw-controls * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
     .bw-controls { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "dpad jump" "shoot shoot"; gap: 10px; }
     .bw-dpad { grid-area: dpad; }
     .bw-jump { grid-area: jump; align-self: stretch; }
@@ -19380,6 +19381,24 @@ function App() {
 		window.addEventListener("keydown", onKeyDown);
 		window.addEventListener("keyup", onKeyUp);
 		window.addEventListener("blur", onBlur);
+		const blockLongPress = (e) => {
+			if (e.target instanceof Element && e.target.closest(".bw-controls button")) e.preventDefault();
+		};
+		const releaseTouchKeys = (e) => {
+			if (e.touches.length === 0) for (const k of [
+				"l",
+				"r",
+				"j"
+			]) engine.setKey(k, false);
+		};
+		const onHidden = () => {
+			if (document.hidden) engine.clearKeys();
+		};
+		document.addEventListener("touchstart", blockLongPress, { passive: false });
+		document.addEventListener("contextmenu", blockLongPress);
+		document.addEventListener("touchend", releaseTouchKeys, true);
+		document.addEventListener("touchcancel", releaseTouchKeys, true);
+		document.addEventListener("visibilitychange", onHidden);
 		window.addEventListener("touchstart", unlockAudio, { passive: true });
 		window.addEventListener("touchend", unlockAudio, { passive: true });
 		window.addEventListener("pointerdown", unlockAudio, { passive: true });
@@ -19392,6 +19411,11 @@ function App() {
 			window.removeEventListener("keydown", onKeyDown);
 			window.removeEventListener("keyup", onKeyUp);
 			window.removeEventListener("blur", onBlur);
+			document.removeEventListener("touchstart", blockLongPress);
+			document.removeEventListener("contextmenu", blockLongPress);
+			document.removeEventListener("touchend", releaseTouchKeys, true);
+			document.removeEventListener("touchcancel", releaseTouchKeys, true);
+			document.removeEventListener("visibilitychange", onHidden);
 			window.removeEventListener("touchstart", unlockAudio);
 			window.removeEventListener("touchend", unlockAudio);
 			window.removeEventListener("pointerdown", unlockAudio);
@@ -19468,7 +19492,8 @@ function App() {
 			} catch {}
 			engineRef.current?.setKey(key, false);
 		},
-		onPointerCancel: () => engineRef.current?.setKey(key, false)
+		onPointerCancel: () => engineRef.current?.setKey(key, false),
+		onLostPointerCapture: () => engineRef.current?.setKey(key, false)
 	});
 	const isBroken = snapshot.lv >= 20;
 	const isConvent = snapshot.lv > 9 && snapshot.lv < 20;
