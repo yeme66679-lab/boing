@@ -18939,6 +18939,10 @@ var LasagnaGameEngine = class {
 			this.spawnBurst(d.cp + 18, 320, "#3ad160", 14);
 			this.spawnText(d.cp + 18, 294, "CHECKPOINT!", "#57f287", 16);
 		}
+		if (d.cp2 && p.x >= d.cp2 && this.ammo > 3) {
+			this.ammo = 3;
+			this.emitSnapshot();
+		}
 		if (d.cp2 && this.cpIndex < 2 && p.x >= d.cp2) {
 			this.cpIndex = 2;
 			this.check = true;
