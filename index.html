@@ -18869,6 +18869,7 @@ var LasagnaGameEngine = class {
 			}
 		} else if (this.coyoteTimer > 0) this.coyoteTimer--;
 		this.wasGrounded = p.g;
+		if (this.keys.j && p.g) this.jumpBuffer = Math.max(this.jumpBuffer, 2);
 		if (this.jumpBuffer > 0) this.jumpBuffer--;
 		if (this.jumpBuffer > 0) {
 			if (p.g || this.coyoteTimer > 0) {
